@@ -1,0 +1,19 @@
+---
+    - name: Update apt
+      apt:
+        update_cache: yes
+
+    - name: Install nginx server
+      apt:
+        name: nginx
+        state: present
+
+    - name: Start nginx sercer
+      service:
+        name: nginx
+        state: started
+
+    - name: copyt file to nginx
+      copy:
+        src: files/index.html
+        dest: /var/www/html
